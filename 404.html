@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StarCinema — 404</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-[#0a0a0a] text-white">
+
+    <!-- ============================================================
+         404 / ERROR SAHIFASI — OYBEK SHU YERGA KOD YOZADI
+         Ruscha: СТРАНИЦА ОШИБОК — СЮДА ПИШЕТ КОД OYBEK
+
+         Vazifa / Задача:
+         O'zbekcha:
+           Bu sahifa — Xato sahifasi (Error Page).
+           Bu sahifada standart HEADER YO'Q.
+           Faqat tepada StarCinema logosi bor.
+           Screenshotga qarang va UI yarating.
+
+           ─── 3 TA XATO HOLATI ───
+
+           HOLAT 1: 404 — "Страница не найдена"
+           - TV ekranida katta "404" raqami
+           - Ostida: "Страница не найдена"
+           - Tugma: "Вернуться на главную" → index.html
+
+           HOLAT 2: Internet yo'q — "Ууупс"
+           - TV ekranida katta "Ууупс" yozuvi
+           - Ostida: "Нет интернет подключения. Проверьте подключение."
+           - Tugma: "Перезагрузить страницу" → window.location.reload()
+
+           HOLAT 3: 500 — Server xatosi
+           - TV ekranida katta "500" raqami
+           - Ostida: "Возникла внутренняя ошибка. Мы уже работаем над исправлением."
+           - Tugma: "Вернуться на главную" → index.html
+
+           ─── UMUMIY DIZAYN ───
+           - Qoʻngʻir qorong'u xona foni (dark room scene)
+           - O'rtada: Oq TV ekrani (doira burchakli ramkali)
+           - TV ekranida: StarCinema mini logosi + xato kodi + xabar
+           - TV tagida: stend (tumba)
+           - Pastda: "Вернуться на главную" tugmasi
+           - Tepada: StarCinema logosi → index.html
+
+           ─── CSS ANIMATSIYA (MUHIM!) ───
+           - TV ekrani "yonib-o'chib" tursin (blink / flicker animatsiya)
+           - Yoki statik oq yorug'lik effekti (glow)
+
+         Ruscha:
+           Это страница ошибок.
+           На этой странице нет стандартного HEADER.
+           Только логотип StarCinema сверху.
+           Посмотри скриншот и создай UI.
+
+           ─── 3 ВАРИАНТА ОШИБОК ───
+
+           ВАРИАНТ 1: 404 — "Страница не найдена"
+           - На экране TV: большое "404"
+           - Под ним: "Страница не найдена"
+           - Кнопка: "Вернуться на главную" → index.html
+
+           ВАРИАНТ 2: Нет интернета — "Ууупс"
+           - На экране TV: большое "Ууупс"
+           - Под ним: "Нет интернет подключения. Проверьте подключение."
+           - Кнопка: "Перезагрузить страницу" → window.location.reload()
+
+           ВАРИАНТ 3: 500 — Ошибка сервера
+           - На экране TV: большое "500"
+           - Под ним: "Возникла внутренняя ошибка. Мы уже работаем над исправлением."
+           - Кнопка: "Вернуться на главную" → index.html
+
+           ─── ОБЩИЙ ДИЗАЙН ───
+           - Тёмная комната на фоне
+           - По центру: белый экран TV (в рамке)
+           - На TV: мини-лого StarCinema + код ошибки + сообщение
+           - Под TV: подставка (тумба)
+           - Снизу: кнопка "Вернуться на главную"
+           - Сверху: логотип StarCinema → index.html
+
+           ─── CSS АНИМАЦИЯ (ОБЯЗАТЕЛЬНО!) ───
+           - Экран TV должен "мигать" (анимация blink / flicker)
+           - Или эффект статического белого свечения (glow)
+
+         KNOPKALAR / КНОПКИ:
+         ┌─────────────────────────────────────────────────────┐
+         │ StarCinema logosi (tepa) → index.html               │
+         │ "Вернуться на главную"   → index.html               │
+         │ "Перезагрузить страницу" → window.location.reload() │
+         └─────────────────────────────────────────────────────┘
+
+         MUHIM: Bu sahifada HEADER va FOOTER YO'Q!
+         ВАЖНО: На этой странице НЕТ HEADER и FOOTER!
+
+         Logotip tepa chap burchakda qo'lda yoziladi.
+         Логотип размещается вручную в верхнем левом углу.
+         ============================================================ -->
+
+    <!-- StarCinema Logo — tepa chap / верхний левый угол -->
+    <!-- Logo → index.html -->
+    <div class="absolute top-6 left-6 z-20">
+        <a href="index.html" class="flex items-center gap-2">
+            <svg width="28" height="28" viewBox="0 0 32 32" fill="none"><path d="M16 2L18.5 11.5H28.5L20.8 17.4L23.3 27L16 21.5L8.7 27L11.2 17.4L3.5 11.5H13.5L16 2Z" fill="#E50914"/></svg>
+            <span class="font-bold text-lg">StarCinema</span>
+        </a>
+    </div>
+
+    <!-- OYBEK: BU YERGA YOZING / СЮДА ПИШИТЕ -->
+
+
+    <script src="./main.js"></script>
+</body>
+</html>

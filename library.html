@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StarCinema — Фильмы</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-[#141414] text-white">
+
+    <!-- ============================================================
+         HEADER — MIRLAN O'ZGARTIRMAYDI
+         ============================================================ -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-black/95 backdrop-blur border-b border-gray-800">
+        <nav class="flex items-center justify-between px-6 lg:px-12 py-4 max-w-[1400px] mx-auto">
+            <!-- Logo → index.html -->
+            <a href="index.html" class="flex items-center gap-2">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M16 2L18.5 11.5H28.5L20.8 17.4L23.3 27L16 21.5L8.7 27L11.2 17.4L3.5 11.5H13.5L16 2Z" fill="#E50914"/></svg>
+                <span class="font-bold text-xl">StarCinema</span>
+            </a>
+            <ul class="hidden md:flex items-center gap-6 text-sm font-medium">
+                <li><a href="index.html" class="text-gray-300 hover:text-white">Главная</a></li>
+                <li><a href="tv-channels.html" class="text-gray-300 hover:text-white">TV каналы</a></li>
+                <!-- Hozir "Фильмы" sahifasidamiz (active) / Сейчас на странице "Фильмы" (активна) -->
+                <li><a href="library.html" class="text-white border-b-2 border-[#E50914] pb-1">Фильмы</a></li>
+                <li><a href="reels.html" class="text-gray-300 hover:text-white">Reels</a></li>
+            </ul>
+            <div class="flex items-center gap-3">
+                <button class="text-gray-300 hover:text-white p-2"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg></button>
+                <button class="text-gray-300 hover:text-white p-2"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9"/></svg></button>
+                <!-- "Войти" → login.html -->
+                <a href="login.html" class="bg-[#E50914] hover:bg-red-700 text-white text-sm px-4 py-2 rounded transition-colors flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                    Войти
+                </a>
+            </div>
+        </nav>
+    </header>
+    <!-- ============================================================ -->
+
+
+    <!-- ============================================================
+         MAIN CONTENT — MIRLAN SHU YERGA KOD YOZADI
+         Ruscha: СЮДА ПИШЕТ КОД MIRLAN
+
+         Vazifa / Задача:
+         O'zbekcha:
+           Bu sahifa — Filmlar kutubxonasi sahifasi (Library).
+           Screenshotga qarang va UI yarating.
+
+           Kerakli qismlar:
+
+           ─── 1. SAHIFA SARLAVHASI ───
+           - Katta sarlavha: "Фильмы"
+           - Kichik matn: "Более 5000 фильмов и сериалов"
+
+           ─── 2. JANR FILTRLARI (chips/tugmalar) ───
+           - Tugmalar: Все | Драма | Комедия | Боевик | Мелодрама |
+             Триллер | Ужасы | Документальный | Анимация | Фантастика
+           - Bosilganda: sahifani qayta yuklamay JS bilan filtrlaydi
+           - Aktiv tugma qizil ko'rinadi (#E50914)
+
+           ─── 3. YIL VA TARTIBLASH FILTRLARI ───
+           - "Все годы" select (2025, 2024, 2023, 2022, 2021...)
+           - "По рейтингу" select (По рейтингу | По году | По алфавиту | Новинки)
+
+           ─── 4. FILMLAR GRIDI ───
+           - 6 ustunli grid (xl ekranda), kichik ekranda kamroq
+           - Kamida 24 ta film kartochkasi
+           - Har bir kartochka:
+             * 2:3 nisbatdagi poster (rasm yoki rangli placeholder)
+             * "HD" badge (sariq) — chap yuqori
+             * "⭐ 8.3" reyting — o'ng yuqori
+             * Film nomi + yil + janr — pastki qismi
+           - Hover effekti:
+             * Qora qopqoq paydo bo'ladi
+             * ▶ Ko'rish tugmasi (qizil doira) → player.html
+             * ❤ Saqlash tugmasi (oq shaffof doira) → login.html
+
+           ─── 5. "ЗАГРУЗИТЬ ЕЩЁ" TUGMASI ───
+           - Pastda markazda joylashgan
+           - Bosilganda ko'proq filmlar ko'rinadi (JS)
+
+         Ruscha:
+           Это страница библиотеки фильмов.
+           Посмотри скриншот и создай UI.
+
+           Нужные части:
+
+           ─── 1. ЗАГОЛОВОК СТРАНИЦЫ ───
+           - Большой заголовок: "Фильмы"
+           - Подзаголовок: "Более 5000 фильмов и сериалов"
+
+           ─── 2. ФИЛЬТРЫ ПО ЖАНРУ (чипы/кнопки) ───
+           - Кнопки: Все | Драма | Комедия | Боевик | Мелодрама |
+             Триллер | Ужасы | Документальный | Анимация | Фантастика
+           - При клике: фильтрует фильмы через JS без перезагрузки
+           - Активная кнопка выделена красным (#E50914)
+
+           ─── 3. ФИЛЬТРЫ ПО ГОДУ И СОРТИРОВКА ───
+           - Select "Все годы" (2025, 2024, 2023, 2022, 2021...)
+           - Select "По рейтингу" (По рейтингу | По году | По алфавиту | Новинки)
+
+           ─── 4. СЕТКА ФИЛЬМОВ ───
+           - 6 колонок (xl экран), меньше на маленьких экранах
+           - Минимум 24 карточки фильмов
+           - Каждая карточка:
+             * Постер в соотношении 2:3 (изображение или цветной placeholder)
+             * Бейдж "HD" (жёлтый) — верхний левый угол
+             * "⭐ 8.3" рейтинг — верхний правый угол
+             * Название + год + жанр — нижняя часть
+           - Эффект при наведении (hover):
+             * Появляется тёмная подложка
+             * Кнопка ▶ (красный круг) → player.html
+             * Кнопка ❤ (полупрозрачный круг) → login.html
+
+           ─── 5. КНОПКА "ЗАГРУЗИТЬ ЕЩЁ" ───
+           - По центру внизу
+           - При клике — показывает больше фильмов (JS)
+
+         KNOPKALAR / КНОПКИ:
+         ┌─────────────────────────────────────────────────────┐
+         │ Film kartochkasi (▶)   → player.html                │
+         │ ❤ (saqlash)            → login.html (kirish kerak)  │
+         │ Janr filtrlari         → JS filtrlaydi (reload yo'q) │
+         │ Yil filtri             → JS filtrlaydi              │
+         │ "Загрузить ещё"        → ko'proq filmlar (JS)        │
+         │ "Войти" (header)       → login.html                  │
+         │ Logo (header)          → index.html                  │
+         └─────────────────────────────────────────────────────┘
+         ============================================================ -->
+    <main class="pt-20 pb-16">
+
+        <!-- MIRLAN: BU YERGA YOZING / СЮДА ПИШИТЕ -->
+
+    </main>
+    <!-- ============================================================ -->
+
+
+    <!-- FOOTER -->
+    <footer class="bg-[#0a0a0a]">
+        <div class="bg-gradient-to-r from-red-900/40 to-gray-900 py-12 px-6 lg:px-12">
+            <div class="max-w-[1400px] mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+                <div><h3 class="text-white text-2xl font-bold mb-2">Смотрите фильмы где угодно</h3><p class="text-gray-400 text-sm">Скачайте мобильное приложение</p></div>
+                <div class="flex gap-3">
+                    <a href="#" class="flex items-center gap-2 bg-black border border-gray-600 text-white px-4 py-2 rounded-lg"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg><div><p class="text-[10px] text-gray-400">Download on the</p><p class="text-sm font-semibold">App Store</p></div></a>
+                    <a href="#" class="flex items-center gap-2 bg-black border border-gray-600 text-white px-4 py-2 rounded-lg"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 23.76c.31.17.67.19 1.01.04l12.94-7.22-2.78-2.79-11.17 9.97zM.35 1.13C.13 1.55 0 2.08 0 2.73v18.54c0 .65.13 1.18.36 1.59l.08.08 10.39-10.39v-.24L.43 1.06l-.08.07zM20.96 10.04l-2.79-1.56-3.11 3.11 3.11 3.11 2.81-1.57c.8-.45.8-1.64-.02-2.09zM4.19.24L17.13 7.46 14.35 10.24 3.18.27C3.52.12 3.88.07 4.19.24z"/></svg><div><p class="text-[10px] text-gray-400">Get it on</p><p class="text-sm font-semibold">Google Play</p></div></a>
+                </div>
+            </div>
+        </div>
+        <div class="py-10 px-6 lg:px-12">
+            <div class="max-w-[1400px] mx-auto grid grid-cols-2 md:grid-cols-5 gap-8 mb-8">
+                <div><a href="index.html" class="flex items-center gap-2 mb-4"><svg width="28" height="28" viewBox="0 0 32 32" fill="none"><path d="M16 2L18.5 11.5H28.5L20.8 17.4L23.3 27L16 21.5L8.7 27L11.2 17.4L3.5 11.5H13.5L16 2Z" fill="#E50914"/></svg><span class="font-bold text-lg">StarCinema</span></a></div>
+                <div><h4 class="text-white font-semibold mb-4 text-sm">Главная</h4><ul class="space-y-2 text-sm"><li><a href="library.html" class="text-gray-500 hover:text-white">Категория</a></li><li><a href="tv-channels.html" class="text-gray-500 hover:text-white">TV каналы</a></li><li><a href="library.html" class="text-gray-500 hover:text-white">Фильмы</a></li><li><a href="library.html" class="text-gray-500 hover:text-white">Трейлеры</a></li></ul></div>
+                <div><h4 class="text-white font-semibold mb-4 text-sm">Фильмы</h4><ul class="space-y-2 text-sm"><li><a href="library.html" class="text-gray-500 hover:text-white">Категория</a></li><li><a href="library.html" class="text-gray-500 hover:text-white">Новинки</a></li><li><a href="library.html" class="text-gray-500 hover:text-white">Избранное</a></li><li><a href="profile.html" class="text-gray-500 hover:text-white">История просмотра</a></li></ul></div>
+                <div><h4 class="text-white font-semibold mb-4 text-sm">Контакты</h4><ul class="space-y-2 text-sm text-gray-500"><li>+998 97 350 06 06</li><li>+998 94 900 06 05</li></ul></div>
+                <div><h4 class="text-white font-semibold mb-4 text-sm">Подписка</h4><ul class="space-y-2 text-sm"><li><a href="settings.html" class="text-gray-500 hover:text-white">Тарифы</a></li></ul></div>
+            </div>
+            <div class="border-t border-gray-800 pt-6 flex justify-between">
+                <p class="text-gray-600 text-xs">© 2025 StarCinema. All rights reserved.</p>
+                <div class="flex gap-4"><a href="#" class="text-gray-600 hover:text-gray-400 text-xs">Политика конфиденциальности</a><a href="#" class="text-gray-600 hover:text-gray-400 text-xs">Условия использования</a></div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./main.js"></script>
+</body>
+</html>

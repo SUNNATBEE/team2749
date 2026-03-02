@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StarCinema — Reels</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-black text-white">
+
+    <!-- ============================================================
+         HEADER — MANSUR O'ZGARTIRMAYDI
+         ============================================================ -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-gradient-to-b from-black to-transparent">
+        <nav class="flex items-center justify-between px-6 lg:px-12 py-4 max-w-[1400px] mx-auto">
+            <!-- Logo → index.html -->
+            <a href="index.html" class="flex items-center gap-2">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M16 2L18.5 11.5H28.5L20.8 17.4L23.3 27L16 21.5L8.7 27L11.2 17.4L3.5 11.5H13.5L16 2Z" fill="#E50914"/></svg>
+                <span class="font-bold text-xl">StarCinema</span>
+            </a>
+            <ul class="hidden md:flex items-center gap-6 text-sm font-medium">
+                <li><a href="index.html" class="text-gray-300 hover:text-white">Главная</a></li>
+                <li><a href="tv-channels.html" class="text-gray-300 hover:text-white">TV каналы</a></li>
+                <li><a href="library.html" class="text-gray-300 hover:text-white">Фильмы</a></li>
+                <!-- Hozir Reels sahifasidamiz (active) / Сейчас на странице Reels (активна) -->
+                <li><a href="reels.html" class="text-white border-b-2 border-[#E50914] pb-1">Reels</a></li>
+            </ul>
+            <div class="flex items-center gap-3">
+                <button class="text-gray-300 hover:text-white p-2"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg></button>
+                <button class="text-gray-300 hover:text-white p-2"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9"/></svg></button>
+                <!-- "Войти" → login.html -->
+                <a href="login.html" class="bg-[#E50914] hover:bg-red-700 text-white text-sm px-4 py-2 rounded transition-colors flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                    Войти
+                </a>
+            </div>
+        </nav>
+    </header>
+    <!-- ============================================================ -->
+
+
+    <!-- ============================================================
+         MAIN CONTENT — MANSUR SHU YERGA KOD YOZADI
+         Ruscha: СЮДА ПИШЕТ КОД MANSUR
+
+         Vazifa / Задача:
+         O'zbekcha:
+           Bu sahifa — Reels sahifasi (TikTok uslubida vertikal video lenta).
+           Screenshotga qarang va UI yarating.
+
+           Kerakli qismlar:
+
+           ─── 1. TO'LIQ EKRAN VERTIKAL SCROLL ───
+           - Har bir reel to'liq ekran balandligini egallaydi (100vh)
+           - scroll-snap: vertikal siljishda snap effekti bo'lsin
+           - Faqat bitta reel ko'rinadi (yuqori/pastga siljitib almashtirish)
+
+           ─── 2. HAR BIR REEL ICHIDA ───
+           A) Pastki chap qism:
+              - Film avatari (kichik doira rasm)
+              - Film nomi
+              - "Смотреть фильм" tugmasi → player.html ga o'tadi
+
+           B) O'ng qism (vertikal tugmalar):
+              - ❤️ Like tugmasi + son (19.2K)
+                → Foydalanuvchi kirmagan bo'lsa: login.html ga yo'naltiradi
+                → Kirgan bo'lsa: like qo'yiladi (qizil rangi)
+              - ↗️ "Поделиться" tugmasi
+                → Ulashish oynasi ochiladi
+
+           C) Yuqori qism:
+              - ▶▐▐ Play/Pause tugmasi
+              - 🔇 Ovoz o'chirish/yoqish tugmasi
+              - ⛶ To'liq ekran tugmasi
+
+           D) O'ng o'rta qism:
+              - ^ (yuqoriga) → oldingi reelga o'tadi
+              - v (pastga)   → keyingi reelga o'tadi
+
+           ─── 3. KAMIDA 5 TA REEL ───
+           - Har bir reel uchun turli film nomi ko'rsating
+           - Orqa fon: video yoki rangli placeholder
+           - Klaviatura: ↑↓ tugmalari bilan ham almashtirilsin
+
+         Ruscha:
+           Это страница Reels (вертикальная лента видео в стиле TikTok).
+           Посмотри скриншот и создай UI.
+
+           Нужные разделы:
+
+           ─── 1. ПОЛНОЭКРАННЫЙ ВЕРТИКАЛЬНЫЙ СКРОЛЛ ───
+           - Каждый рилс занимает весь экран (100vh)
+           - scroll-snap: плавный переход при прокрутке
+           - Одновременно виден только один рилс
+
+           ─── 2. ВНУТРИ КАЖДОГО РИЛСА ───
+           A) Нижний левый угол:
+              - Аватар фильма (маленький кружок)
+              - Название фильма
+              - Кнопка "Смотреть фильм" → player.html
+
+           B) Правая сторона (вертикальные кнопки):
+              - ❤️ Like + число (19.2K)
+                → Если не авторизован: redirect на login.html
+                → Если авторизован: лайк (становится красным)
+              - ↗️ "Поделиться"
+                → Открывает панель шеринга
+
+           C) Верхняя часть:
+              - ▶▐▐ Play/Pause
+              - 🔇 Звук вкл/выкл
+              - ⛶ Полный экран
+
+           D) Правая середина:
+              - ^ (вверх) → предыдущий рилс
+              - v (вниз)  → следующий рилс
+
+           ─── 3. МИНИМУМ 5 РИЛСОВ ───
+           - Каждый рилс — разное название фильма
+           - Фон: видео или цветной placeholder
+           - Клавиатура: стрелки ↑↓ тоже переключают
+
+         KNOPKALAR / КНОПКИ:
+         ┌─────────────────────────────────────────────────────┐
+         │ "Смотреть фильм"  → player.html                     │
+         │ Like tugmasi      → login.html (kirish kerak)        │
+         │ "Поделиться"      → ulashish oynasi (JS)             │
+         │ ^ / v tugmalari   → oldingi/keyingi reel (JS)        │
+         │ ▶▐▐               → video play/pause (JS)            │
+         │ 🔇                → ovoz o'chirish (JS)              │
+         │ "Войти" (header)  → login.html                       │
+         │ Logo (header)     → index.html                       │
+         └─────────────────────────────────────────────────────┘
+
+         MUHIM: Reels sahifasida FOOTER YO'Q (to'liq ekran ko'rinishi)
+         ВАЖНО: На странице Reels нет ФУТЕРА (полноэкранный режим)
+         ============================================================ -->
+    <main class="pt-16">
+
+        <!-- MANSUR: BU YERGA YOZING / СЮДА ПИШИТЕ -->
+
+    </main>
+    <!-- ============================================================ -->
+
+
+    <script src="./main.js"></script>
+</body>
+</html>

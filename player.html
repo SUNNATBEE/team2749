@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StarCinema — Player</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-black text-white">
+
+    <!-- ============================================================
+         PLAYER SAHIFASI — MANSUR SHU YERGA KOD YOZADI
+         Ruscha: СТРАНИЦА ПЛЕЕРА — СЮДА ПИШЕТ КОД MANSUR
+
+         Vazifa / Задача:
+         O'zbekcha:
+           Bu sahifa — To'liq ekran video player sahifasi.
+           Bu sahifada HEADER va FOOTER YO'Q (faqat player ko'rinadi).
+           Screenshotga qarang va UI yarating.
+
+           Kerakli qismlar:
+
+           ─── 1. TO'LIQ EKRAN PLAYER ───
+           - Sahifa to'liq qora fon (overflow: hidden)
+           - Video orqa fon yoki katta poster rasmi
+
+           ─── 2. YUQORI PANEL ───
+           - Chap tomonda: × (yopish) tugmasi
+             → window.history.back() yoki index.html ga qaytadi
+           - O'rtada: Film nomi + seriya ma'lumoti
+             Masalan: "Ганнибал" + "1 сезон, 2 серия"
+           - Gradient qorayish effekti (from-black to-transparent)
+
+           ─── 3. PROGRESS BAR ───
+           - Qizil (#E50914) rang
+           - Joriy vaqt: "0:30:31"
+           - Umumiy vaqt: "1:32:41"
+           - Slayder bilan boshqarish mumkin
+
+           ─── 4. PASTKI BOSHQARUV PANELI ───
+           Chap tomonda:
+           - ▐▐ Pause / ▶ Play tugmasi (JavaScript bilan almashsin)
+           - ⏭ Keyingi seriya tugmasi
+           - ↺10 10 sekund orqaga tugmasi
+           - ↻10 10 sekund oldinga tugmasi
+           - 🔊 Ovoz tugmasi
+
+           O'ng tomonda:
+           - "Серии" tugmasi → seriyalar panelini ochadi (modal/drawer)
+           - "Аудио и субтитры" tugmasi → til tanlash panelini ochadi
+           - 📺 TV ga ulash (Cast) tugmasi
+           - ⚙️ Sifat tanlash tugmasi → 360p / 720p / 1080p panel
+           - ⛶ To'liq ekran tugmasi
+
+         Ruscha:
+           Это страница полноэкранного видеоплеера.
+           На этой странице НЕТ HEADER и FOOTER (только плеер).
+           Посмотри скриншот и создай UI.
+
+           Нужные части:
+
+           ─── 1. ПОЛНОЭКРАННЫЙ ПЛЕЕР ───
+           - Вся страница чёрная (overflow: hidden)
+           - Видео или большой постер на фоне
+
+           ─── 2. ВЕРХНЯЯ ПАНЕЛЬ ───
+           - Слева: кнопка × (закрыть)
+             → window.history.back() или возврат на index.html
+           - По центру: название фильма + информация о серии
+             Например: "Ганнибал" + "1 сезон, 2 серия"
+           - Затемнение градиентом (from-black to-transparent)
+
+           ─── 3. ПРОГРЕСС-БАР ───
+           - Красный цвет (#E50914)
+           - Текущее время: "0:30:31"
+           - Общее время: "1:32:41"
+           - Управляется ползунком (range input)
+
+           ─── 4. НИЖНЯЯ ПАНЕЛЬ УПРАВЛЕНИЯ ───
+           Слева:
+           - ▐▐ Пауза / ▶ Play (меняется через JavaScript)
+           - ⏭ Следующая серия
+           - ↺10 Назад 10 сек
+           - ↻10 Вперёд 10 сек
+           - 🔊 Звук
+
+           Справа:
+           - "Серии" → открывает панель серий (modal/drawer)
+           - "Аудио и субтитры" → открывает панель выбора языка
+           - 📺 Cast (подключить к TV)
+           - ⚙️ Выбор качества → панель 360p / 720p / 1080p
+           - ⛶ Полный экран
+
+         KNOPKALAR / КНОПКИ:
+         ┌─────────────────────────────────────────────────────┐
+         │ × (yopish)           → history.back() / index.html  │
+         │ ▐▐ / ▶               → video play/pause (JS)        │
+         │ ↺10 / ↻10            → 10 sek orqaga/oldinga (JS)   │
+         │ "Серии"              → seriyalar paneli ochiladi     │
+         │ "Аудио и субтитры"   → til tanlash paneli           │
+         │ ⚙️                   → sifat tanlash (360/720/1080)  │
+         │ ⛶                   → to'liq ekran (JS)             │
+         └─────────────────────────────────────────────────────┘
+
+         MUHIM: Player sahifasida HEADER va FOOTER YO'Q!
+         ВАЖНО: На странице Player нет HEADER и FOOTER!
+         ============================================================ -->
+
+    <!-- MANSUR: BU YERGA YOZING / СЮДА ПИШИТЕ -->
+
+
+    <script src="./main.js"></script>
+</body>
+</html>
